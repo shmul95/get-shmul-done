@@ -22,6 +22,21 @@
       chmod -R u+w $out
       mv $out/settings.json $TMPDIR/settings.raw.json
 
+      # Ownership policy: substitute mutation-oriented skills, append note to the rest
+      for d in $out/skills/*/; do
+        n=$(basename "$d")
+        if grep -qxF "$n" ${../../policy/substitutes.list}; then
+          rm -rf "$d"
+          install -D -m644 ${../../policy/substitutes}/"$n"/SKILL.md "$out/skills/$n/SKILL.md"
+        else
+          cat ${../../policy/APPEND.md} >> "$out/skills/$n/SKILL.md"
+        fi
+      done
+      while read -r n; do
+        [ -n "$n" ] || continue
+        test -f "$out/skills/$n/SKILL.md"
+      done < ${../../policy/substitutes.list}
+
       # Path rewrite: staging dir -> $out
       grep -rIlF --null "$stage" $out | xargs -0 -r sed -i "s|$stage|$out|g"
       sed -i "s|$stage|$out|g" $TMPDIR/settings.raw.json
