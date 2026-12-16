@@ -1,5 +1,5 @@
 {
-  description = "get-shmul-done — npm-pinned AI runtimes (claude-code, codex, copilot, gsd) + GSD installer + shmulistan vault integration";
+  description = "get-shmul-done: declarative GSD pack (npm-pinned gsd-cc, sandbox-built Claude config, Home Manager module)";
 
   inputs = {
     nixpkgs.url     = "github:NixOS/nixpkgs/nixos-unstable";
